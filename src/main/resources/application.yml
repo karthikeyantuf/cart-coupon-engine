@@ -1,0 +1,26 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: checkout-rewards-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/checkout_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  rewards:
+    nth-order: ${REWARDS_NTH_ORDER:5}
+    discount-percent: ${REWARDS_DISCOUNT_PERCENT:10}
